@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
+/* Typography & Base */
+:root{
+  --primary-700:#0d6efd;
+  --primary-800:#0b5ed7;
+  --surface-50:#f8f9fa;
+  --surface-100:#f1f3f5;
+  --text-900:#0f172a;
+  --text-600:#6c757d;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text-900);
+  background:#fff;
+}
+
+/* Hero */
+.hero-section{
+  min-height:68vh;
+  background:linear-gradient(135deg, rgba(13,110,253,.9), rgba(13,110,253,.6)), url('../img/hero.jpg') center/cover no-repeat;
+  position:relative;
+}
+.hero-visual{
+  height:340px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#ffffff33,#ffffff11);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+/* Feature cards */
+.feature-card .feature-icon{
+  width:64px;height:64px;display:inline-grid;place-items:center;border-radius:12px;font-size:28px;
+}
+.feature-card:hover{transform:translateY(-4px);transition:transform .25s ease, box-shadow .25s ease;box-shadow:0 8px 26px rgba(13,110,253,.15)}
+
+/* Footer */
+.footer{position:sticky;top:100vh}
+
+/* Services card images unified size */
+.service-card .card-img-top{height:360px;object-fit:cover}
+
+/* Projects grid images unified size */
+.portfolio-card .card-img-top{height:360px;object-fit:cover}
+
+/* Animations */
+[data-animate]{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+[data-animate].in-view{opacity:1;transform:none}
+
+/* Utilities */
+.bg-primary-subtle{background:rgba(13,110,253,.08) !important}
+
+/* Nav underline on hover */
+.navbar .nav-link{position:relative}
+.navbar .nav-link::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#fff;transition:width .25s ease}
+.navbar .nav-link:hover::after,.navbar .nav-link.active::after{width:100%}
+
+/* Logo */
+.navbar-brand img{height:36px;width:auto;display:inline-block;vertical-align:middle}
+@media (min-width: 992px){
+  .navbar-brand img{height:40px}
+}
+
+/* Modern brand typography */
+.navbar-brand{
+  font-family:'Poppins', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif !important;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  /* Typography adjustments for mobile */
+  .hero-section {
+    min-height: 50vh;
+    padding: 2rem 0;
+  }
+  
+  .hero-visual {
+    height: 250px;
+    margin: 1rem 0;
+  }
+  
+  /* Service cards mobile optimization */
+  .service-card .card-img-top {
+    height: 200px;
+  }
+  
+  .service-card .card-body {
+    padding: 1rem;
+  }
+  
+  .service-card .card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .service-card .card-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  
+  /* Portfolio cards mobile optimization */
+  .portfolio-card .card-img-top {
+    height: 200px;
+  }
+  
+  /* Feature cards mobile spacing */
+  .feature-card {
+    margin-bottom: 1.5rem;
+  }
+  
+  .feature-card .feature-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  
+  /* Header adjustments */
+  header {
+    padding: 2rem 0 !important;
+  }
+  
+  header h1 {
+    font-size: 1.75rem;
+  }
+  
+  /* Footer mobile layout */
+  .footer .row > div {
+    margin-bottom: 2rem;
+  }
+  
+  .footer h5, .footer h6 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  
+  /* Contact info mobile */
+  .footer ul li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Social icons mobile */
+  .footer .d-flex.gap-3 {
+    gap: 1rem !important;
+  }
+  
+  /* Container padding for mobile */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Section padding mobile */
+  section {
+    padding: 2rem 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Extra small devices */
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+  
+  .service-card .card-img-top {
+    height: 180px;
+  }
+  
+  .portfolio-card .card-img-top {
+    height: 180px;
+  }
+  
+  .hero-visual {
+    height: 200px;
+  }
+  
+  header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .feature-card .feature-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  /* Footer adjustments for very small screens */
+  .footer .col-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .service-card:hover,
+  .portfolio-card:hover,
+  .feature-card:hover {
+    transform: none;
+  }
+  
+  .navbar .nav-link {
+    padding: 0.75rem 1rem;
+  }
+  
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero-section {
+    min-height: 40vh;
+  }
+  
+  .hero-visual {
+    height: 180px;
+  }
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.whatsapp-btn:hover {
+  background: #20ba5a;
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-btn i {
+  font-size: 20px;
+}
+
+.whatsapp-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Mobile WhatsApp Button */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 18px;
+  }
+  
+  .whatsapp-text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 576px) {
+  .whatsapp-float {
+    bottom: 10px;
+    right: 10px;
+  }
+  
+  .whatsapp-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 16px;
+  }
+  
+  .whatsapp-text {
+    font-size: 12px;
+  }
+}
+
+/* Hide text on very small screens */
+@media (max-width: 400px) {
+  .whatsapp-text {
+    display: none;
+  }
+  
+  .whatsapp-btn {
+    padding: 12px;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 20px;
+  }
+}
+
+
